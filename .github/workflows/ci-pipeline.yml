@@ -3,10 +3,10 @@ name: Java CI Pipeline
 on:
   # 1. On push to main branch
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   # 2. On pull request to main branch
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   quality-check:
@@ -22,40 +22,40 @@ jobs:
         uses: actions/setup-java@v1
         with:
           java-version: 21
-          distribution: 'oracle'
-          cache: 'maven'
+          distribution: "oracle"
+          cache: "maven"
       - name: Verify Java version
         run: java -version
-      
+
       # 2. Clean and Verify with Maven
       # - Checkstyle (validate phase)
       # - Spotless (process-sources phase)
       - name: Maven Clean and Validate
         run: ./mvnw --batch-mode --no-transfer-progress clean validate
-      
+
       # 3. Build and Test with Maven
       # - Compilation (compile phase)
       # - Unit Tests (test phase)
       - name: Maven Build and Test
         run: ./mvnw --batch-mode --no-transfer-progress compile test
-      
+
       # 4. Full Verify with Maven
       # - SpotBugs & PMD (verify phase)
       - name: Maven Package and Verify
         run: ./mvnw --batch-mode --no-transfer-progress package verify
-  
+
   security-scan:
     name: Security Scan with Trivy
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Run Trivy vulnerability scanner in repo mode
-      uses: aquasecurity/trivy-action@master
-      with:
-        scan-type: 'fs'
-        ignore-unfixed: true
-        format: 'table'
-        exit-code: '1'
-        severity: 'CRITICAL,HIGH'
+      - name: Run Trivy vulnerability scanner in repo mode
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "fs"
+          ignore-unfixed: true
+          format: "table"
+          exit-code: "1"
+          severity: "CRITICAL,HIGH"
