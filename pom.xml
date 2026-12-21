@@ -22,7 +22,7 @@
 
   <developers>
     <developer>
-      <name>este gp</name>
+      <name>estefaniag</name>
       <email>estefaniag.pere1@gmail.com</email>
     </developer>
 
@@ -60,12 +60,12 @@
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcmail-jdk18on</artifactId>
-      <version>1.80</version>
+      <version>1.85</version>
     </dependency>
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcpg-jdk18on</artifactId>
-      <version>1.80</version>
+      <version>1.85</version>
     </dependency>
       <dependency>
           <groupId>org.junit.jupiter</groupId>
